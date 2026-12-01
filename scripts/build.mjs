@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const entry = resolve(root, 'src/host/userscript.js');
-const metadata = readFileSync(resolve(root, 'src/host/metadata.txt'), 'utf8');
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const version = String(pkg.version ?? '0.0.0');
+const metadata = readFileSync(resolve(root, 'src/host/metadata.txt'), 'utf8')
+  .replace(/^\/\/ @version\s+.*$/m, `// @version      ${version}`);
 
 const sources = new Map();
 const order = [];

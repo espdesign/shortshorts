@@ -10,6 +10,6 @@
 // @grant        GM_setValue
 // @grant        GM_addValueChangeListener
 // @grant        GM_registerMenuCommand
-// @updateURL    https://raw.githubusercontent.com/espdesign/shortshorts/main/dist/shortshorts.user.js
-// @downloadURL  https://raw.githubusercontent.com/espdesign/shortshorts/main/dist/shortshorts.user.js
+// @updateURL    https://espdesign.github.io/shortshorts/shortshorts.user.js
+// @downloadURL  https://espdesign.github.io/shortshorts/shortshorts.user.js
 // ==/UserScript==

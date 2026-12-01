@@ -17,13 +17,13 @@ therefore an opt-in extra, off by default.
 ## Install
 
 1. Install a userscript manager in Firefox (Tampermonkey or Violentmonkey).
-2. Build the script (requires Node.js 20+; no npm dependencies):
-   ```sh
-   node scripts/build.mjs
-   ```
-3. Open `dist/shortshorts.user.js` in Firefox. Your script manager offers to install it.
-4. Visit <https://www.youtube.com/shorts/> and start watching. Settings are available from the
+2. Open <https://espdesign.github.io/shortshorts/shortshorts.user.js>. Your script manager offers
+   to install it, and it updates itself from the same URL.
+3. Visit <https://www.youtube.com/shorts/> and start watching. Settings are available from the
    reminder overlay or the script manager's **ShortShorts settings** menu command.
+
+Each tagged release also attaches the built file under
+<https://github.com/espdesign/shortshorts/releases>.
 
 The script matches all of `youtube.com`, not just `/shorts`, because YouTube is a single-page
 app: entering Shorts from a long-form video does not reload the page. Long-form watching still
@@ -36,6 +36,10 @@ node scripts/build.mjs        # bundle src/ into dist/shortshorts.user.js
 node --test test/*.test.js    # unit tests, no dependencies
 node --check dist/shortshorts.user.js   # syntax-check the built file
 ```
+
+To publish an update, bump `version` in `package.json` and push a matching `v<version>` tag.
+CI tests and builds the script, deploys it to GitHub Pages, and attaches it to a GitHub release.
+The build injects that version into the userscript metadata, so installed copies see the update.
 
 ### With Nix
 
