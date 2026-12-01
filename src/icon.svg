@@ -1,11 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 16 H54 L58 48 Q58 52 54 52 H37 L32 36 L27 52 H10 Q6 52 6 48 Z" fill="#4d82b3" />
-    <path d="M8 48 H26 M38 48 H56" stroke="#dfeaf5" stroke-width="2.5" fill="none" />
-    <path d="M16 22 C20 24 22 22 24 18" stroke="#d97736" stroke-width="2.5" fill="none" />
-    <path d="M48 22 C44 24 42 22 40 18" stroke="#d97736" stroke-width="2.5" fill="none" />
-    <path d="M32 19 V30" stroke="#d97736" stroke-width="2.5" fill="none" />
-    <path d="M10 12 H54 Q57 12 57 15 V18 H7 V15 Q7 12 10 12 Z" fill="#1d3654" />
-    <circle cx="32" cy="15" r="2" fill="#e3eef8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <clipPath id="ytShape">
+      <path d="M 468 182 C 463 158 444 139 420 134 C 378 122 256 122 256 122 C 256 122 134 122 92 134 C 68 139 49 158 44 182 C 32 224 32 256 32 256 C 32 256 32 288 44 330 C 49 354 68 373 92 378 C 134 390 256 390 256 390 C 256 390 378 390 420 378 C 444 373 463 354 468 330 C 480 288 480 256 480 256 C 480 256 480 224 468 182 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <g clip-path="url(#ytShape)" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <rect x="32" y="122" width="448" height="268" fill="#3d6894" />
+
+    
+    <path d="
+      M 32 344 L 64 358 L 96 344 L 128 362 L 160 348 L 192 366 L 224 352 L 246 364
+      L 256 348
+      L 266 364 L 288 352 L 320 366 L 352 348 L 384 362 L 416 344 L 448 358 L 480 344
+      L 480 396 L 32 396 Z" fill="#d9e6f2" />
+
+    
+    <path d="M 42 248 C 110 254 156 232 168 176" fill="none" stroke="#d97736" stroke-width="7" />
+    <path d="M 470 248 C 402 254 356 232 344 176" fill="none" stroke="#d97736" stroke-width="7" />
+
+    
+    <path d="M 256 176 L 256 348" fill="none" stroke="#1b3452" stroke-width="7" />
+    <path d="M 274 176 L 274 282 Q 274 304 256 306" fill="none" stroke="#d97736" stroke-width="5.5" />
+
+    
+    <path d="M 32 122 L 480 122 L 480 176 Q 256 196 32 176 Z" fill="#5986b3" />
+
+    
+    <rect x="132" y="130" width="18" height="48" rx="4" fill="#8bb3db" />
+    <rect x="362" y="130" width="18" height="48" rx="4" fill="#8bb3db" />
+
+    
+    <circle cx="256" cy="158" r="11" fill="#e3eef8" />
+
+    
+    <polygon points="218,214 218,314 306,264" fill="#e3eef8" />
+
   </g>
 </svg>
