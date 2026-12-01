@@ -17,8 +17,9 @@ therefore an opt-in extra, off by default.
 ## Install
 
 1. Install a userscript manager in Firefox (Tampermonkey or Violentmonkey).
-2. Open <https://espdesign.github.io/shortshorts/shortshorts.user.js>. Your script manager offers
-   to install it, and it updates itself from the same URL.
+2. Open <https://espdesign.github.io/shortshorts/> and click **Install ShortShorts**. Your script
+   manager offers to install it, and it updates itself automatically. The direct file is
+   <https://espdesign.github.io/shortshorts/shortshorts.user.js>.
 3. Visit <https://www.youtube.com/shorts/> and start watching. Settings are available from the
    reminder overlay or the script manager's **ShortShorts settings** menu command.
 

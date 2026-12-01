@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShortShorts — friction for YouTube Shorts</title>
+  <meta name="description" content="A userscript that adds escalating, never-blocking friction to YouTube Shorts scroll loops.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+      background: #0b0b0d;
+      color: #e8e8ea;
+    }
+    main { width: 100%; max-width: 640px; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    header img { width: 64px; height: 64px; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    .tagline { margin: 0 0 28px; color: #a3a3ad; }
+    .install {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .install:hover { background: #d8d8dc; }
+    .hint { margin: 12px 0 32px; color: #a3a3ad; font-size: 0.9rem; }
+    section { border-top: 1px solid #26262b; padding-top: 20px; margin-top: 20px; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8b8b95; }
+    ol { padding-left: 20px; }
+    code { background: #1a1a1f; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    a { color: #9ab8ff; }
+    footer { margin-top: 32px; color: #73737d; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.svg" alt="">
+      <h1>ShortShorts</h1>
+    </header>
+    <p class="tagline">
+      Escalating, never-blocking friction for YouTube Shorts scroll loops. Playback itself is
+      never degraded — you get growing pauses and an always-available exit.
+    </p>
+
+    <a class="install" href="shortshorts.user.js">Install ShortShorts</a>
+    <p class="hint">Requires Tampermonkey or Violentmonkey. Installs update automatically.</p>
+
+    <section>
+      <h2>Install</h2>
+      <ol>
+        <li>Install a userscript manager in Firefox (Tampermonkey or Violentmonkey).</li>
+        <li>Click <strong>Install ShortShorts</strong> above and accept the install prompt.</li>
+        <li>Open <a href="https://www.youtube.com/shorts/">youtube.com/shorts</a> and watch.</li>
+      </ol>
+      <p>
+        Settings live behind the script manager's <strong>ShortShorts settings</strong> menu
+        command, or the reminder overlay.
+      </p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p>
+        Each distinct short raises a single heat value. Higher heat means longer pauses between
+        clips, an exit-choice interstitial, and a blacked-out feed while a gate counts down.
+        Heat cools over time while you are away. There is no setting that switches the mechanism
+        off, and nothing is ever blocked outright.
+      </p>
+    </section>
+
+    <footer>
+      <a href="https://github.com/espdesign/shortshorts">Source on GitHub</a> ·
+      <a href="https://github.com/espdesign/shortshorts/releases">Releases</a> ·
+      No accounts, no network calls, no analytics.
+    </footer>
+  </main>
+</body>
+</html>

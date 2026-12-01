@@ -44,6 +44,8 @@ jobs:
         run: |
           mkdir -p _site
           cp dist/shortshorts.user.js _site/shortshorts.user.js
+          cp src/icon.svg _site/icon.svg
+          cp site/index.html _site/index.html
 
       - uses: actions/configure-pages@v5
 
