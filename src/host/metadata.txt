@@ -3,6 +3,7 @@
 // @namespace    https://github.com/espdesign/shortshorts
 // @version      0.1.0
 // @description  Adds escalating, never-blocking friction to YouTube Shorts scroll loops
+// @icon         https://raw.githubusercontent.com/espdesign/shortshorts/main/src/icon.svg
 // @match        https://www.youtube.com/*
 // @run-at       document-start
 // @grant        GM_getValue

@@ -1,3 +1,5 @@
+<img src="src/icon.svg" width="96" height="96" alt="ShortShorts icon">
+
 # ShortShorts
 
 A userscript that adds escalating, never-blocking friction to YouTube Shorts scroll loops.
