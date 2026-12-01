@@ -1,0 +1,14 @@
+// ==UserScript==
+// @name         ShortShorts
+// @namespace    https://github.com/espdesign/shortshorts
+// @version      0.1.0
+// @description  Adds escalating, never-blocking friction to YouTube Shorts scroll loops
+// @match        https://www.youtube.com/*
+// @run-at       document-start
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_addValueChangeListener
+// @grant        GM_registerMenuCommand
+// @updateURL    https://raw.githubusercontent.com/espdesign/shortshorts/main/dist/shortshorts.user.js
+// @downloadURL  https://raw.githubusercontent.com/espdesign/shortshorts/main/dist/shortshorts.user.js
+// ==/UserScript==

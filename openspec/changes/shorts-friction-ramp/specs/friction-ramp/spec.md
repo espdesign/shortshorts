@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Makes the short-form scroll loop noticeable and progressively unrewarding by applying stronger
-player interventions as heat rises, while never denying access to content.
+Makes the short-form scroll loop easier to leave by pairing growing inter-clip delays with an
+explicit, effortless exit, while never denying access and never degrading the playback itself.
 
 ## ADDED Requirements
 
@@ -15,42 +15,90 @@ threshold.
 - **WHEN** a user with zero heat views shorts without crossing the reminder threshold
 - **THEN** no visual, audio, timing, or interaction changes are applied
 
-### Requirement: Reminder at the reminder threshold
-The system SHALL present a non-blocking reminder stating viewing progress when heat crosses
-the reminder threshold, without requiring any interaction to continue.
+### Requirement: Explicit exit choice at the reminder threshold
+The system SHALL present an interstitial when heat crosses the reminder threshold, stating
+viewing progress and offering two actions: stop watching or keep watching.
 
-#### Scenario: Reminder appears
+#### Scenario: Choice appears
 - **WHEN** heat crosses the reminder threshold during a session
-- **THEN** a reminder showing how many shorts have been viewed is displayed and playback may
-  continue without dismissing it
+- **THEN** an interstitial shows how many shorts have been viewed and offers both actions
 
-### Requirement: Sensory interventions escalate with heat
-The system SHALL apply progressively stronger sensory degradation at successively higher heat
-thresholds, including desaturation, blur, muting, and slowed playback.
+#### Scenario: Stopping is effortless
+- **WHEN** the user chooses to stop watching
+- **THEN** the system leaves the shorts player immediately with that single action
+
+#### Scenario: Continuing stays possible
+- **WHEN** the user chooses to keep watching
+- **THEN** playback resumes without any additional penalty beyond the current tier's delay
+
+### Requirement: Inter-clip delay escalates with heat
+The system SHALL delay the start of the next short at successively higher heat thresholds, with
+longer waits at higher heat, and every delay SHALL be finite and resolve on its own.
 
 #### Scenario: Moderate heat
-- **WHEN** heat crosses the threshold above the reminder tier
-- **THEN** the shorts player becomes desaturated and transitions between shorts are delayed
+- **WHEN** heat crosses the threshold above the reminder tier and the user advances
+- **THEN** the next short starts only after a short delay has elapsed
 
 #### Scenario: High heat
-- **WHEN** heat crosses a higher threshold
-- **THEN** degradation intensifies, including blur, muting, and slowed playback
+- **WHEN** heat is at a higher threshold and the user advances
+- **THEN** the delay before the next short is longer than at lower heat and still ends by itself
 
-### Requirement: Deliberate action required at the highest tier
-The system SHALL require a deliberate sustained action, such as holding a control for a
-period, before the next short plays at the highest heat tier.
+### Requirement: Escalation can be limited to gentle mode
+When the user disables escalation, the system SHALL apply only the exit-choice interstitial and
+a small fixed inter-clip delay, instead of the escalating tiers.
 
-#### Scenario: Continuing at maximum heat
-- **WHEN** the user at maximum heat attempts to advance to another short
-- **THEN** the next short plays only after the user completes the sustained action
+#### Scenario: Gentle mode is flat across heat
+- **WHEN** escalation is off and the user advances at low heat and again at maximum heat
+- **THEN** both cases show the same exit choice and the same small fixed delay, with no longer
+  waits at higher heat
+
+### Requirement: Playback is never degraded
+The system MUST NOT mute, change volume, alter playback rate, or blur content. Desaturation
+SHALL be applied only as an opt-in setting that is disabled by default.
+
+#### Scenario: Audio and timing untouched at maximum heat
+- **WHEN** heat is at its maximum
+- **THEN** volume, mute state, and playback rate remain exactly as the user and site set them
+
+#### Scenario: Grayscale only when enabled
+- **WHEN** the user has not enabled the optional desaturation setting
+- **THEN** no desaturation or other visual filter is applied at any heat level
+
+### Requirement: Page navigation stays available during friction
+While any interstitial or delay is displayed, the system SHALL keep the rest of the page
+interactive, including YouTube's sidebar and navigation links, and SHALL NOT cover the viewport
+with an input-blocking layer.
+
+#### Scenario: Sidebar remains clickable during a delay
+- **WHEN** an exit choice or inter-clip delay is displayed
+- **THEN** YouTube's sidebar and other navigation links outside the gate panel remain clickable
+
+#### Scenario: Navigating away during a delay
+- **WHEN** the user navigates to a non-shorts page while a gate is displayed
+- **THEN** the gate is removed and heat starts cooling as usual
+
+#### Scenario: Gate controls remain usable
+- **WHEN** a gate is displayed
+- **THEN** its stop, continue, and settings controls remain clickable and its countdown proceeds
+
+#### Scenario: The feed cannot advance past a gate
+- **WHEN** a gate is displayed and the user scrolls, swipes, or presses navigation keys on the shorts feed
+- **THEN** the current short and the gate remain until the countdown or choice resolves, while
+  the sidebar and other page navigation continue to work
+
+#### Scenario: The next short is hidden during a gate
+- **WHEN** a gate is displayed after advancing to a new short
+- **THEN** the shorts feed, including video, title, channel, actions, and comments, is not
+  visible and does not play, although it may load, and it becomes visible again when the gate
+  resolves
 
 ### Requirement: Friction never blocks access
-The system SHALL always leave a way to keep watching, and MUST NOT lock out, redirect, or
-permanently hide shorts content at any heat level.
+The system SHALL always leave a way to keep watching, and MUST NOT lock out, forcibly
+redirect, or permanently hide shorts content at any heat level.
 
 #### Scenario: No forbidden state
 - **WHEN** heat is at its maximum
-- **THEN** every short remains reachable by completing the current tier's required action
+- **THEN** every short remains reachable once the current tier's delay has elapsed
 
 ### Requirement: Interventions follow heat in both directions
 The system SHALL remove interventions as heat cools below their thresholds, restoring clean

@@ -1,0 +1,12 @@
+{
+  "name": "shortshorts",
+  "version": "0.1.0",
+  "description": "Escalating friction for YouTube Shorts scroll loops, as a userscript",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "check": "node --check dist/shortshorts.user.js"
+  }
+}

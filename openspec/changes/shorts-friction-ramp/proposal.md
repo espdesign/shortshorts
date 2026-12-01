@@ -13,9 +13,14 @@ user's own choice rather than by a wall.
 
 - Track short-form viewing as a single **heat** value: watching and advancing through clips
   raises heat; time spent away from the shorts player cools it gradually.
-- Map heat to **friction tiers**: no interference for the first few clips, a reminder around
-  clip 3-5, then escalating interference (grayscale, pauses between clips, blur, playback
-  drift, longer waits, muted hold-to-continue).
+- Map heat to **friction tiers**: no interference for the first few clips, then an explicit
+  stop/keep-watching choice, then inter-clip delays that grow with heat. Leaving is always
+  one click; playback is never
+  degraded (no muting, no playback-rate changes, no blur). Desaturation is an optional,
+  default-off extra.
+- The intervention mix follows published evidence rather than intuition: time delays and an
+  easy explicit exit reduce consumption, message-only reminders do not, and grayscale has not
+  been shown to reduce video watching. See design.md for sources.
 - Friction is **asymptotic**: it becomes genuinely unpleasant but never hard-blocks. There is
   no wall, no lockout, and no forbidden state.
 - Cooling happens only while the user is not watching shorts, and "away" means away from the
@@ -27,16 +32,19 @@ user's own choice rather than by a wall.
   second host over the same core.
 - Ship **YouTube Shorts only** for the first version, but store heat as a single global value
   so additional platforms can join the same state later without reopening the model.
-- Expose configuration for sensitivity, tier thresholds, and cooling rate. Configuration tunes
-  the shape of the ramp; it never disables it.
+- Keep settings simple: a single **escalation toggle** (on by default), with numeric parameters
+  and desaturation tucked into a collapsed advanced section. Turning escalation off selects
+  **gentle mode** (exit choice plus a small fixed delay), never a message-only or zero-friction
+  state. Configuration tunes the shape of the ramp; it never disables it.
 
 ## Capabilities
 
 ### New Capabilities
 - `scroll-heat`: Maintains the single heat value that represents recent short-form scrolling
   intensity, including how viewing activity raises it and how time away cools it.
-- `friction-ramp`: Applies heat-thresholded interventions to the shorts player, from a passive
-  reminder up to severe but non-blocking friction.
+- `friction-ramp`: Applies heat-thresholded interventions to the shorts player: an explicit,
+  effortless exit choice and inter-clip delays that grow with heat, without ever blocking
+  access or degrading playback.
 - `friction-settings`: Lets the user tune ramp sensitivity, thresholds, and cooling without
   being able to switch the mechanism off.
 
