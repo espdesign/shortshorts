@@ -1,6 +1,12 @@
 import { interClipDelaySeconds } from './tiers.js';
 
 const OVERLAY_Z = '2147483647';
+// The curtain sits just under the gate card so the countdown reads on black.
+const CURTAIN_Z = '2147483646';
+// If a predicted gate never arrives (e.g. a replayed clip adds no heat), the
+// curtain must not strand the feed: lift it and resume playback.
+const CURTAIN_NO_GATE_MS = 1200;
+const CURTAIN_FADE_MS = 120;
 
 // While a gate is open the feed must not advance, but real navigation must
 // still work: only events landing in these regions are let through.
@@ -51,10 +57,188 @@ export function createInterventions() {
   let gateRunning = false;
   let feedBlockers = [];
   let playerStyles = null;
+  let curtain = null;
+  let curtainDoc = null;
+  let curtainTimer = null;
+  let curtainHideTimer = null;
+  let curtainSilenceTimer = null;
+  let playGuard = null;
 
   function allowedRegion(target) {
     if (!target || typeof target.closest !== 'function') return false;
     return ALLOWED_REGIONS.some((selector) => target.closest(selector));
+  }
+
+  // A true black cover, independent of YouTube's light/dark theme. Hiding the
+  // feed alone would reveal the page background, which is white in light mode.
+  function ensureCurtain(doc) {
+    if (curtain && curtainDoc === doc) return curtain;
+    try {
+      curtain?.remove();
+    } catch {
+      // No prior curtain.
+    }
+    curtain = doc.createElement('div');
+    curtain.id = 'shortshorts-curtain';
+    curtain.style.position = 'fixed';
+    curtain.style.left = '0';
+    curtain.style.top = '0';
+    curtain.style.width = '100%';
+    curtain.style.height = '100%';
+    curtain.style.background = '#000';
+    curtain.style.opacity = '1';
+    curtain.style.pointerEvents = 'none';
+    curtain.style.zIndex = CURTAIN_Z;
+    curtain.style.transition = 'none';
+    curtain.style.display = 'none';
+    curtainDoc = doc;
+    doc.body.appendChild(curtain);
+    return curtain;
+  }
+
+  function placeCurtain(element, feed) {
+    const rect = feed && typeof feed.getBoundingClientRect === 'function' ? feed.getBoundingClientRect() : null;
+    if (rect && rect.width > 0 && rect.height > 0) {
+      element.style.left = `${rect.left}px`;
+      element.style.top = `${rect.top}px`;
+      element.style.width = `${rect.width}px`;
+      element.style.height = `${rect.height}px`;
+    } else {
+      element.style.left = '0';
+      element.style.top = '0';
+      element.style.width = '100%';
+      element.style.height = '100%';
+    }
+  }
+
+  function pauseFeedVideos(feed) {
+    if (!feed || typeof feed.querySelectorAll !== 'function') return;
+    const videos = feed.querySelectorAll('video');
+    if (!videos) return;
+    for (const video of videos) {
+      try {
+        video.pause();
+      } catch {
+        // Not a media element; ignore.
+      }
+    }
+  }
+
+  // Media events do not bubble, but they still pass through the capture phase,
+  // so a capture listener catches a short that starts playing after the gate
+  // paused the element it first found. Scoped to the feed when it can be.
+  function ensurePlayGuard(doc, feed) {
+    if (playGuard && playGuard.doc === doc) {
+      playGuard.feed = feed;
+      return;
+    }
+    removePlayGuard();
+    const handler = (event) => {
+      const target = event?.target;
+      if (!target || typeof target.pause !== 'function') return;
+      const scope = playGuard?.feed;
+      if (scope && typeof scope.contains === 'function' && !scope.contains(target)) return;
+      try {
+        target.pause();
+      } catch {
+        // Pausing is best-effort.
+      }
+    };
+    doc.addEventListener('play', handler, true);
+    playGuard = { doc, handler, feed };
+  }
+
+  function removePlayGuard() {
+    if (!playGuard) return;
+    try {
+      playGuard.doc.removeEventListener('play', playGuard.handler, true);
+    } catch {
+      // Document is gone; nothing to remove.
+    }
+    playGuard = null;
+  }
+
+  function showCurtain(player) {
+    const doc = player?.video?.ownerDocument;
+    if (!doc || !doc.body) return null;
+    const feed = player.feed ?? player.container;
+    const element = ensureCurtain(doc);
+    clearTimeout(curtainHideTimer);
+    curtainHideTimer = null;
+    element.style.transition = 'none';
+    element.style.display = 'block';
+    placeCurtain(element, feed);
+    element.style.opacity = '1';
+    ensurePlayGuard(doc, feed);
+    pauseFeedVideos(feed);
+    return element;
+  }
+
+  // Raise the cover and pause in the same synchronous call, before any storage
+  // read. The pause is best-effort because the incoming player may not exist
+  // yet; the gate pauses it again once it does.
+  function beginAdvance(player) {
+    if (!showCurtain(player)) return;
+    try {
+      player.video.pause();
+    } catch {
+      // Pausing is best-effort; the gate still pauses once it opens.
+    }
+    clearTimeout(curtainTimer);
+    curtainTimer = setTimeout(() => {
+      curtainTimer = null;
+      if (gateRunning) return;
+      hideCurtain();
+      resume(player.video);
+    }, CURTAIN_NO_GATE_MS);
+
+    // The player element may be reused or replaced mid-advance, so keep
+    // pausing briefly until the gate takes over or the cover lifts. Best
+    // effort: the gate performs the authoritative pause once it opens.
+    const until = Date.now() + CURTAIN_NO_GATE_MS;
+    const keepQuiet = () => {
+      curtainSilenceTimer = null;
+      if (gateRunning || !curtain || curtain.style.opacity === '0') return;
+      try {
+        player.video.pause();
+      } catch {
+        return;
+      }
+      if (Date.now() < until) curtainSilenceTimer = setTimeout(keepQuiet, 60);
+    };
+    clearTimeout(curtainSilenceTimer);
+    curtainSilenceTimer = setTimeout(keepQuiet, 40);
+  }
+
+  function cancelCurtainTimer() {
+    clearTimeout(curtainTimer);
+    curtainTimer = null;
+    clearTimeout(curtainSilenceTimer);
+    curtainSilenceTimer = null;
+  }
+
+  function hideCurtain({ remove = false } = {}) {
+    cancelCurtainTimer();
+    removePlayGuard();
+    clearTimeout(curtainHideTimer);
+    curtainHideTimer = null;
+    if (!curtain) return;
+    if (remove) {
+      try {
+        curtain.remove();
+      } catch {
+        // Already gone.
+      }
+      curtain = null;
+      curtainDoc = null;
+      return;
+    }
+    curtain.style.transition = `opacity ${CURTAIN_FADE_MS}ms linear`;
+    curtain.style.opacity = '0';
+    curtainHideTimer = setTimeout(() => {
+      curtainHideTimer = null;
+      if (curtain) curtain.style.display = 'none';
+    }, CURTAIN_FADE_MS);
   }
 
   function holdFeed(player) {
@@ -81,6 +265,7 @@ export function createInterventions() {
     };
     feed.style.pointerEvents = 'none';
     feed.style.visibility = 'hidden';
+    ensurePlayGuard(doc, feed);
   }
 
   function releaseFeed() {
@@ -95,6 +280,7 @@ export function createInterventions() {
       }
       playerStyles = null;
     }
+    removePlayGuard();
   }
 
   function clearTimers() {
@@ -125,6 +311,7 @@ export function createInterventions() {
 
   function clear() {
     removeOverlay();
+    hideCurtain({ remove: true });
     restoreFilter();
     lastTier = 0;
   }
@@ -145,9 +332,12 @@ export function createInterventions() {
       : interClipDelaySeconds(tierState);
 
     removeOverlay();
+    showCurtain(player);
     const panel = makeOverlay(doc);
     overlay = panel;
     gateRunning = true;
+    // A gate has arrived, so the no-gate fail-safe must not lift the cover.
+    cancelCurtainTimer();
     holdFeed(player);
 
     const label = doc.createElement('div');
@@ -157,6 +347,7 @@ export function createInterventions() {
     const finish = () => {
       if (overlay !== panel) return;
       removeOverlay();
+      hideCurtain();
       resume(player.video);
     };
 
@@ -251,5 +442,5 @@ export function createInterventions() {
     lastTier = tierState.tier;
   }
 
-  return { apply, clear };
+  return { apply, clear, beginAdvance };
 }

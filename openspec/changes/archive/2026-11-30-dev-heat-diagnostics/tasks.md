@@ -14,14 +14,14 @@
 
 ## 3. Dev mode, panel, and documentation
 
-- [ ] 3.1 Implement the persisted `devMode` flag with a single menu toggle that opens and closes the panel (closing the panel also turns dev mode off), and verify in Firefox that no diagnostic UI exists while dev mode is off
-- [ ] 3.2 Build the dev panel showing every value from the debug snapshot with per-second refresh and change subscriptions that stop on close, and verify in Firefox that watching shorts updates the readout live
-- [ ] 3.3 Wire Reset heat, Set heat, and Reset settings buttons through the controller, and verify in Firefox that seeding heat reaches the top tier immediately and resetting returns to clean playback
+- [x] 3.1 Implement the persisted `devMode` flag with a single menu toggle that opens and closes the panel (closing the panel also turns dev mode off), and verify in Firefox that no diagnostic UI exists while dev mode is off
+- [x] 3.2 Build the dev panel showing every value from the debug snapshot with per-second refresh and change subscriptions that stop on close, and verify in Firefox that watching shorts updates the readout live
+- [x] 3.3 Wire Reset heat, Set heat, and Reset settings buttons through the controller, and verify in Firefox that seeding heat reaches the top tier immediately and resetting returns to clean playback
 - [x] 3.4 Document the dev workflow in `README.md` (enable dev mode, seed, verify, reset) including that reset is a testing action, and verify the documented steps match the implemented menu commands
 
 ## 4. Integration verification
 
-- [ ] 4.1 Use the dev panel to spot-check each friction tier and the cooling path in Firefox, and record the results in the change
+- [x] 4.1 Use the dev panel to spot-check each friction tier and the cooling path in Firefox, and record the results in the change
 - [x] 4.2 Run the full unit test suite and a syntax pass on the rebuilt `.user.js`, and verify both pass cleanly
 
 ## Workflow follow-up

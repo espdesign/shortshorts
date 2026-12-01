@@ -23,6 +23,12 @@ test('an exit action is always offered', () => {
   assert.ok(source.includes("'Stop here'"), 'the exit control is present');
 });
 
+test('the advance curtain is containment, not sensory degradation', () => {
+  assert.ok(source.includes("'shortshorts-curtain'"), 'the black curtain exists');
+  assert.ok(source.includes("background = '#000'"), 'the cover is opaque black');
+  assert.ok(source.includes("pointerEvents = 'none'"), 'the cover does not block navigation input');
+});
+
 test('gates never cover the viewport or block page navigation', () => {
   assert.equal(source.includes('width:100%'), false, 'no full-width blocking layer');
   assert.equal(source.includes('height:100%'), false, 'no full-height blocking layer');

@@ -78,3 +78,18 @@ test('cross-tab subscription notifies on writes', async () => {
   await controller.viewShort('a');
   assert.equal(notified, 1);
 });
+
+test('settings and heat survive a simulated restart', async () => {
+  const store = fakeStore();
+  const exclusive = createExclusive({ locks: fakeWebLocks() });
+  const before = createHeatController({ store, exclusive, now: () => 0 });
+  await before.updateSettings({ incrementPerShort: 2 });
+  await before.viewShort('a');
+
+  // A new controller over the same storage stands in for a browser restart.
+  const after = createHeatController({ store, exclusive, now: () => 10 * 60_000 });
+  const status = await after.getStatus();
+  assert.equal(status.settings.incrementPerShort, 2, 'settings persist');
+  assert.equal(status.viewedCount, 1, 'the viewing period persists');
+  assert.ok(status.heat > 0 && status.heat < 2, 'heat persists and cools while away');
+});

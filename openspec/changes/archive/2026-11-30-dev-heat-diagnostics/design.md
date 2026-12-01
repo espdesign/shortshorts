@@ -92,6 +92,17 @@ make the ramp leave you alone.
 None: additive change. Existing installs simply gain two menu commands; no state migration is
 needed because `devMode` defaults to false when absent.
 
+## Live Verification
+
+Checked in Firefox against real Shorts:
+
+- The dev-mode menu command opens and closes the panel; closing the panel also turns dev mode
+  off, and no diagnostic UI exists while dev mode is off (3.1).
+- The panel updates the readout live while watching, and stops refreshing after close (3.2).
+- Set heat reaches the top tier immediately, and Reset heat and Reset settings behave as
+  documented (3.3).
+- Each friction tier and the cooling path were spot-checked through the panel (4.1).
+
 ## Open Questions
 
 - Whether any of this should later inform a user-facing, non-numeric awareness view. Out of

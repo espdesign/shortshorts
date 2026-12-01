@@ -3,9 +3,9 @@ import { SETTING_LIMITS } from '../core/settings.js';
 const FIELDS = [
   { key: 'incrementPerShort', label: 'Heat added per short', ...SETTING_LIMITS.incrementPerShort, step: 0.25 },
   { key: 'reminder', label: 'Reminder threshold', ...SETTING_LIMITS.thresholds.reminder, step: 0.5 },
-  { key: 'low', label: 'First friction threshold', min: 1.5, ...SETTING_LIMITS.thresholds.low, step: 0.5 },
-  { key: 'medium', label: 'Longer delay threshold', min: 2, ...SETTING_LIMITS.thresholds.medium, step: 0.5 },
-  { key: 'high', label: 'Top delay threshold', min: 2.5, ...SETTING_LIMITS.thresholds.high, step: 0.5 },
+  { key: 'low', label: 'First friction threshold', ...SETTING_LIMITS.thresholds.low, min: 1.5, step: 0.5 },
+  { key: 'medium', label: 'Longer delay threshold', ...SETTING_LIMITS.thresholds.medium, min: 2, step: 0.5 },
+  { key: 'high', label: 'Top delay threshold', ...SETTING_LIMITS.thresholds.high, min: 2.5, step: 0.5 },
   { key: 'coolingMinutes', label: 'Minutes to cool fully', ...SETTING_LIMITS.coolingMinutes, step: 5 },
 ];
 

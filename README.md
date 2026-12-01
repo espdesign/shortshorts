@@ -92,8 +92,15 @@ Default tiers (heat units, one per distinct short):
 | 4 high | 11+ | Longest delay before the next short |
 
 **Stop here** is available in every overlay, is never delayed, and leaves Shorts in one click.
-During a gate the feed is held — scrolling, swiping, arrow keys, and the player controls cannot
-advance — and the whole shorts feed is hidden and paused: video, title, channel, actions,
+At a friction tier the next short is blacked out from the moment you start an advance, not only
+once the gate opens: an opaque black cover goes up before the incoming clip is visible, the
+incoming video is paused with it, and any short that starts playing during the countdown is
+paused again. The same cover applies when you enter Shorts at a friction tier. The cover stays
+behind the countdown until the gate resolves. If a predicted gate does not materialize (for
+example, replaying a clip adds no heat), the cover lifts on its own within about a second and
+playback resumes.
+During a gate the feed is also held — scrolling, swiping, arrow keys, and the player controls
+cannot advance — and the whole shorts feed is hidden and paused: video, title, channel, actions,
 comments, and the next short's preview all disappear while it loads in the background.
 YouTube's sidebar and other navigation stay clickable, and leaving Shorts clears the
 gate and starts cooling.
@@ -101,7 +108,8 @@ Tuning knobs are the settings below; the tier table itself lives in `src/core/ti
 derived from them. Inter-clip delay is 2-8 seconds, longest at the top tier. Optional
 grayscale intensity interpolates between the first friction threshold and the hold threshold.
 Every gate always resolves — nothing is ever blocked outright, and audio, playback rate, and
-blur are never touched.
+blur are never touched. The cover is containment only: it hides a clip you are not meant to
+watch yet, and never filters or degrades the clip you are watching.
 
 ## Settings
 

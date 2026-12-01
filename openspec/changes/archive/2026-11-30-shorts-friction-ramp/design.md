@@ -125,6 +125,13 @@ code, easy to create inconsistent tiers).
   and a finite countdown, and offers **Stop here** (leaves the shorts player in one click) and
   **Keep watching** (resumes). The stop action is deliberately the easiest control in the
   overlay, because the evidence says an effortless exit outperforms the delay itself.
+- **Stop exits through the app's own router, not a reload.** The already-loaded YouTube shell
+  is reused by activating the masthead home link, so the destination renders without
+  re-parsing the app or re-running the script. Because a synthetic click can be ignored, the
+  exit then verifies it actually left `/shorts/` and falls back to a full
+  `location.assign('/')` when it did not. Why: making the good choice wait through a cold
+  reload punishes exactly the action the ramp is trying to make easy, and it also throws away
+  the shell the browser is already holding.
 - **Gates are contained panels, never full-viewport layers.** The overlay is a small centered
   card that only receives pointer events inside its own bounds; everything outside it,
   including YouTube's sidebar and navigation links, stays clickable. Dimming, if wanted, is a
