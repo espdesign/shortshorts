@@ -1,43 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
   <g stroke-linecap="round" stroke-linejoin="round">
-    
-    
-    <path d="M 148 134 Q 256 148 364 134 L 368 164 Q 256 178 144 164 Z" fill="#1d3654" />
-
-    
-    <path d="
-      M 140 160
-      L 108 320
-      L 132 328 L 152 318 L 172 332 L 194 322 L 216 336 L 240 326
-      L 256 306
-      L 272 326 L 296 336 L 318 322 L 340 332 L 360 318 L 380 328
-      L 404 320
-      L 372 160
-      Q 256 180 140 160 Z" fill="#3d6894" />
-
-    
-    <path d="
-      M 108 320 L 132 328 L 152 318 L 172 332 L 194 322 L 216 336 L 240 326
-      M 272 326 L 296 336 L 318 322 L 340 332 L 360 318 L 380 328 L 404 320" fill="none" stroke="#d9e6f2" stroke-width="8" />
-
-    
-    <path d="M 131 206 C 166 212 192 198 198 168" fill="none" stroke="#d97736" stroke-width="6" />
-    <path d="M 381 206 C 346 212 320 198 314 168" fill="none" stroke="#d97736" stroke-width="6" />
-
-    
-    <path d="M 256 172 L 256 306" fill="none" stroke="#1b3452" stroke-width="6" />
-    <path d="M 268 172 L 268 250 Q 268 266 256 268" fill="none" stroke="#d97736" stroke-width="5" />
-
-    
-    <path d="M 148 134 Q 256 160 364 134 L 372 166 Q 256 192 140 166 Z" fill="#5986b3" />
-
-    
-    <rect x="192" y="138" width="14" height="36" rx="4" fill="#8bb3db" />
-    <rect x="306" y="138" width="14" height="36" rx="4" fill="#8bb3db" />
-
-    
-    <circle cx="256" cy="158" r="9" fill="#e3eef8" />
-
+    <path d="M10 16 H54 L58 48 Q58 52 54 52 H37 L32 36 L27 52 H10 Q6 52 6 48 Z" fill="#4d82b3" />
+    <path d="M8 48 H26 M38 48 H56" stroke="#dfeaf5" stroke-width="2.5" fill="none" />
+    <path d="M16 22 C20 24 22 22 24 18" stroke="#d97736" stroke-width="2.5" fill="none" />
+    <path d="M48 22 C44 24 42 22 40 18" stroke="#d97736" stroke-width="2.5" fill="none" />
+    <path d="M32 19 V30" stroke="#d97736" stroke-width="2.5" fill="none" />
+    <path d="M10 12 H54 Q57 12 57 15 V18 H7 V15 Q7 12 10 12 Z" fill="#1d3654" />
+    <circle cx="32" cy="15" r="2" fill="#e3eef8" />
   </g>
 </svg>
